@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Sports Equipment Rental Management System">
+  <title>SportsRent | Equipment Rental Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="page active" id="registrationPage" aria-labelledby="registerTitle">
+      <div class="auth-shell">
+        <div class="brand-mark">SR</div>
+        <p class="eyebrow">SPORTS RENTAL MANAGEMENT</p>
+        <h1 id="registerTitle">Play more. Own less.</h1>
+        <p class="subtitle">Create an account to rent the sports equipment you need.</p>
+        <form id="registerForm" novalidate>
+          <label for="registerUsername">Username</label>
+          <input id="registerUsername" type="text" minlength="3" autocomplete="username" placeholder="At least 3 characters" required>
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
+          <button class="primary full" type="submit">Create account</button>
+        </form>
+        <p id="registerMessage" class="message" role="status" aria-live="polite"></p>
+        <p class="auth-switch">Already registered? <button class="text-button" id="showLoginButton" type="button">Sign in</button></p>
+        <p class="fine-print">Student project demo · data is saved in this browser only</p>
+      </div>
+    </section>
+
+    <section class="page" id="loginPage" aria-labelledby="loginTitle">
+      <div class="auth-shell">
+        <div class="brand-mark">SR</div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1 id="loginTitle">Sign in to SportsRent</h1>
+        <p class="subtitle">Manage your equipment rentals in one place.</p>
+        <form id="loginForm" novalidate>
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" autocomplete="username" placeholder="Your username" required>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <button class="primary full" type="submit">Sign in</button>
+        </form>
+        <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+        <p class="auth-switch">New here? <button class="text-button" id="showRegisterButton" type="button">Create an account</button></p>
+      </div>
+    </section>
+
+    <section class="page app-page" id="dashboardPage" aria-label="Rental dashboard">
+      <header class="topbar">
+        <a class="brand" href="#dashboard" aria-label="SportsRent dashboard"><span class="brand-mark small">SR</span><span>SportsRent</span></a>
+        <div class="topbar-right"><span id="topbarUsername" class="user-pill">Member</span><button id="logoutButton" class="button-outline" type="button">Log out</button></div>
+      </header>
+      <div class="app-layout">
+        <aside class="sidebar">
+          <p class="sidebar-label">WORKSPACE</p>
+          <button class="nav-link active" data-view="overviewView" type="button"><span>⌂</span> Overview</button>
+          <button class="nav-link" data-view="rentView" type="button"><span>＋</span> Rent equipment</button>
+          <button class="nav-link" data-view="activeView" type="button"><span>◷</span> Active rentals <span id="activeNavCount" class="nav-count">0</span></button>
+          <button class="nav-link" data-view="historyView" type="button"><span>↻</span> Return &amp; history</button>
+          <button class="nav-link" data-view="paymentsView" type="button"><span>₹</span> Payments &amp; receipts</button>
+          <div class="sidebar-note"><strong>How it works</strong><p>Find equipment, submit a rental request, then mark it returned when you're finished.</p></div>
+        </aside>
+
+        <div class="content-area">
+          <section class="view active" id="overviewView">
+            <div class="page-heading"><div><p class="eyebrow">YOUR SPORTS DESK</p><h1 id="welcomeMessage">Welcome!</h1><p class="subtitle">Browse the catalogue and keep track of your rentals.</p></div><button class="primary" data-go-view="rentView" type="button">＋ New rental</button></div>
+            <div class="stats-grid">
+              <article class="stat-card"><span class="stat-icon blue">▦</span><p>Equipment types</p><strong id="equipmentTypeCount">6</strong><small>In the catalogue</small></article>
+              <article class="stat-card"><span class="stat-icon green">✓</span><p>Available items</p><strong id="availableItemCount">0</strong><small>Ready to rent</small></article>
+              <article class="stat-card"><span class="stat-icon amber">◷</span><p>My active rentals</p><strong id="activeRentalCount">0</strong><small>Not yet returned</small></article>
+              <article class="stat-card"><span class="stat-icon purple">↻</span><p>Completed rentals</p><strong id="completedRentalCount">0</strong><small>In your history</small></article>
+            </div>
+            <div class="section-heading"><div><h2>Equipment catalogue</h2><p>Search or filter to check current availability.</p></div></div>
+            <div class="filter-bar">
+              <div class="search-wrap"><span>⌕</span><input id="equipmentSearch" type="search" placeholder="Search equipment..." aria-label="Search equipment"></div>
+              <select id="categoryFilter" aria-label="Filter by category"><option value="all">All sports</option><option value="Team sports">Team sports</option><option value="Racquet sports">Racquet sports</option><option value="Fitness">Fitness</option></select>
+              <select id="availabilityFilter" aria-label="Filter by availability"><option value="all">Any availability</option><option value="available">Available only</option><option value="unavailable">Unavailable</option></select>
+            </div>
+            <div id="equipmentGrid" class="equipment-grid"></div>
+            <p id="catalogueEmpty" class="empty-state hidden">No equipment matches your search. Try another name or filter.</p>
+          </section>
+
+          <section class="view" id="rentView">
+            <div class="page-heading"><div><p class="eyebrow">PHASE 2 · FEATURE 1</p><h1>Request a rental</h1><p class="subtitle">Choose your equipment and rental period.</p></div></div>
+            <div class="two-column">
+              <form id="rentalForm" class="panel form-panel" novalidate>
+                <h2>Rental details</h2><p class="panel-subtitle">Fields marked with * are required.</p>
+                <label for="rentalEquipment">Equipment *</label><select id="rentalEquipment" required></select>
+                <div id="selectedEquipmentInfo" class="selection-info">Select an item to see availability.</div>
+                <div class="form-row"><div><label for="rentalQuantity">Quantity *</label><input id="rentalQuantity" type="number" min="1" step="1" value="1" required></div><div><label for="rentalDays">Rental duration (days) *</label><input id="rentalDays" type="number" min="1" max="60" step="1" value="3" required></div></div>
+                <label for="rentalStartDate">Start date *</label><input id="rentalStartDate" type="date" required>
+                <div class="estimate-row"><span>Estimated rental total</span><strong id="rentalEstimate">₹0.00</strong></div>
+                <p class="fine-print">Estimate only. No payment is collected in this demo.</p>
+                <button class="primary full" type="submit">Submit rental request</button>
+                <p id="rentalMessage" class="message" role="status" aria-live="polite"></p>
+              </form>
+              <aside class="panel guidance-panel"><div class="guidance-icon">◎</div><h2>Before you request</h2><ul><li>Check the available quantity before submitting.</li><li>Choose a start date today or later.</li><li>Active rentals reduce the available stock.</li><li>When you finish, use Return &amp; history to record the return.</li></ul><div class="tip-box"><strong>Data structure note</strong><p>Rental requests are stored as records in a dynamic list. Equipment is indexed by ID for fast lookup.</p></div></aside>
+            </div>
+          </section>
+
+          <section class="view" id="activeView">
+            <div class="page-heading"><div><p class="eyebrow">YOUR CURRENT CHECKOUTS</p><h1>Active rentals</h1><p class="subtitle">Equipment you have currently rented.</p></div><button class="primary" data-go-view="rentView" type="button">＋ New rental</button></div>
+            <div id="activeRentalsList" class="record-list"></div>
+            <div id="activeRentalsEmpty" class="panel empty-panel hidden"><div class="empty-icon">◷</div><h2>No active rentals</h2><p>Your rental requests will appear here after submission.</p><button class="primary" data-go-view="rentView" type="button">Browse equipment</button></div>
+          </section>
+
+          <section class="view" id="historyView">
+            <div class="page-heading"><div><p class="eyebrow">PHASE 3 · FEATURE 3</p><h1>Return &amp; rental history</h1><p class="subtitle">Record equipment returns and review completed rentals.</p></div></div>
+            <div class="history-summary"><div><span class="summary-dot amber-dot"></span><span>Waiting to be returned</span><strong id="pendingReturnCount">0</strong></div><div><span class="summary-dot green-dot"></span><span>Completed returns</span><strong id="historyReturnCount">0</strong></div></div>
+            <div class="section-heading"><div><h2>Pending returns</h2><p>Oldest rental is listed first (FIFO order).</p></div></div>
+            <div id="pendingReturnsList" class="record-list"></div>
+            <p id="pendingReturnsEmpty" class="empty-inline hidden">No pending returns. All your equipment is accounted for.</p>
+            <div class="section-heading history-heading"><div><h2>Completed rental history</h2><p>Items you've marked as returned.</p></div></div>
+            <div id="completedRentalsList" class="record-list"></div>
+            <p id="completedRentalsEmpty" class="empty-inline hidden">Completed rentals will appear here after you return equipment.</p>
+          </section>
+          <section class="view" id="paymentsView">
+            <div class="page-heading"><div><p class="eyebrow">PHASE 4 · FEATURE 4</p><h1>Payments &amp; receipts</h1><p class="subtitle">Track rental payment status and create a printable receipt.</p></div></div>
+            <div class="history-summary payment-summary">
+              <div><span class="summary-dot amber-dot"></span><span>Payments pending</span><strong id="unpaidCount">0</strong></div>
+              <div><span class="summary-dot green-dot"></span><span>Payments recorded</span><strong id="paidCount">0</strong></div>
+            </div>
+            <div class="section-heading"><div><h2>My rental payments</h2><p>Record a demo payment or print a receipt for a recorded payment.</p></div></div>
+            <div id="paymentsList" class="record-list"></div>
+            <p id="paymentsEmpty" class="empty-inline hidden">Your rental payment records will appear here after you make a rental request.</p>
+            <div class="tip-box payment-note"><strong>Demo payment notice</strong><p>This feature records payment status for project demonstration only. It does not connect to a bank, payment gateway, or real money transfer.</p></div>
+          </section>
+          <footer class="app-footer">SportsRent · College project demonstration · Browser-local data only</footer>
+        </div>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
